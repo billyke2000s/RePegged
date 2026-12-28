@@ -62,44 +62,35 @@ RePegged [started as **Open Peg**](https://github.com/billyke2000s/RePegged/comm
 
 The two builds count different functions and weight them by code size. Neither figure measures gameplay accuracy.
 
-<details>
-<summary><strong>Browser game</strong> · Feature chart</summary>
-
-The [function comparison](Decompiled/Nights/browser-game.tsv) names the PegglePort code that does each job. It covers 1,617 functions and lists 569 common helpers separately. Reviewers corrected some matches during a spot check, so the figures are estimates.
+### Browser game · Feature chart
 
 **58% matched** · 22% partial · 7% uncertain · 13% missing
 
-[Open the full chart](docs/assets/browser-game-status.svg)
-
 ![PegglePort matches by feature, from ball physics to the level editor](docs/assets/browser-game-status.svg)
 
-</details>
+The [function comparison](Decompiled/Nights/browser-game.tsv) names the PegglePort code that does each job. It covers 1,617 functions and lists 569 common helpers separately. Reviewers corrected some matches during a spot check, so the figures are estimates.
 
-<details>
-<summary><strong>JavaScript rewrite</strong> · Function map</summary>
+[Open the full chart](docs/assets/browser-game-status.svg)
 
-Each tile represents one Windows function needed for the rewrite. Larger tiles mean more code. A function counts as fully rebuilt only when the JavaScript version does its whole job.
+### JavaScript rewrite · Function map
 
 **26.3% fully rebuilt** · 35.1% partly rebuilt · 38.6% not rebuilt
 
-[Open the full chart](docs/assets/html-rebuild-status.svg) · [Function list](Decompiled/Nights/rebuilt.tsv) · [Implementation evidence](Decompiled/Nights/evidence.tsv) · [Behaviour notes](docs/nights-spec/README.md) · [Status report](docs/reverse-engineering-status.md)
-
 ![Functions rebuilt fully, partly or still missing in the independent Nights engine](docs/assets/html-rebuild-status.svg)
 
-</details>
+Each tile represents one Windows function needed for the rewrite. Larger tiles mean more code. A function counts as fully rebuilt only when the JavaScript version does its whole job.
 
-<details>
-<summary><strong>Windows original</strong> · File map</summary>
+[Open the full chart](docs/assets/html-rebuild-status.svg) · [Function list](Decompiled/Nights/rebuilt.tsv) · [Implementation evidence](Decompiled/Nights/evidence.tsv) · [Behaviour notes](docs/nights-spec/README.md) · [Status report](docs/reverse-engineering-status.md)
+
+### Windows original · File map
+
+![Installed Peggle Nights files and functions with decompiler output](docs/assets/reverse-engineering-status.svg)
 
 Ghidra’s pseudocode helps explain the Windows game. It can get names, types and control flow wrong, and it can’t be compiled as PopCap’s original C++ project. Generating pseudocode doesn’t rebuild a function in either browser version.
 
 The headline counts game functions. The tiles show the size of installed files in bytes, including artwork and audio.
 
 [Open the full map](docs/assets/reverse-engineering-status.svg) · [Installed files](Decompiled/Nights/installed-files.tsv) · [Pseudocode guide](Decompiled/README.md)
-
-![Installed Peggle Nights files and functions with decompiler output](docs/assets/reverse-engineering-status.svg)
-
-</details>
 
 ## Run the independent HTML and JavaScript version
 

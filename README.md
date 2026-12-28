@@ -1,106 +1,104 @@
 <p align="center">
-  <img src="docs/assets/open-peg-banner.svg" alt="Open Peg — browser game and native decompilation" width="100%">
+  <img src="docs/assets/open-peg-banner.svg" alt="RePegged — Peggle in the browser" width="100%">
 </p>
 
-<p align="center">
-  <strong>A local-first Peggle research project.</strong><br>
-  Peggle Nights native reverse engineering, an independent three-edition browser implementation, and tools to reproduce data from your own installs.
-</p>
+# RePegged
 
-<p align="center">
-  <a href="docs/reverse-engineering-status.md">Reverse-engineering status</a> ·
-  <a href="Decompiled/README.md">Native pseudocode guide</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
+Play **Peggle Deluxe, Peggle Nights and Peggle Extreme** in your browser using your own PC game files. Aim with a mouse or touch screen, play a two-player Duel or invite up to three friends to a Peg Party.
 
-## The game you can play
+**The browser game runs on [PegglePort](https://github.com/mattsumi/peggleport) by [mattsumi](https://github.com/mattsumi).** PegglePort is an unofficial C++20 and SDL3 desktop port of PopCap’s games for Windows, macOS and Linux. RePegged brings that engine to the web with WebAssembly, touch controls, browser saves and room links.
 
-![Share of the original Peggle Nights code whose job was found in the browser game, by area](docs/assets/browser-game-status.svg)
+[Quick start](#quick-start) · [Online play](#online-play) · [Project origins](#project-origins) · [Nights research](#peggle-nights-research) · [Contributing](CONTRIBUTING.md)
 
-[`browser/`](browser/README.md) holds Peggle Deluxe, Nights and Extreme running in a web page, with online rooms. The engine is [PegglePort](https://github.com/mattsumi/peggleport) by mattsumi (MIT), built for the browser here. You need your own copy of the games.
+## Quick start
 
-The chart compares it with the original Nights program. Each original function was judged on its own by reading the code, and it counts only when the function that does its job in the browser game is named. Partly there and not sure never count. It is not a line by line comparison and not a test. When 40 random greens were read again, 2 were wrong and were changed, so a few more mistakes are likely. [Every answer is listed](Decompiled/Nights/browser-game.tsv); `tools/nights/browser_game.py` checks the list and makes the chart.
+You need **Python 3.9 or newer** and at least one of the three games installed. The repository includes the browser engine. The game files, artwork and audio come from your own installation.
 
-This is separate from the hand rebuild below, which has its own number.
+1. [Download the ZIP](https://github.com/billyke2000s/RePegged/archive/refs/heads/main.zip) and extract it, or clone this repository.
+2. On Windows, open the [`browser`](browser/) folder and double-click **`Play Peggle.bat`**. You can also run `python browser/server.py` from the repository root.
+3. Choose an installed edition in the tab that opens. Keep the server window open while you play.
 
-## Reverse-engineering status
+The launcher checks your Steam libraries. If a game is missing, point it at the folder **containing** the game folders. For example, if the game is in `D:\SteamLibrary\steamapps\common\Peggle Nights`, run this from the repository root.
 
-Two charts, because there are two questions. Both are about **Peggle Nights**, the active target.
+```powershell
+python browser/server.py --games "D:\SteamLibrary\steamapps\common"
+```
 
-### 1. How much of the original is decompiled
+**Where are my saves?** The browser stores saves and replays under the site address. Use the same browser profile, address and port each time. The default is [localhost:8000](http://localhost:8000/). Clearing site data removes your saves.
 
-![Map of the installed Peggle Nights files, showing how many of the game's own functions are decompiled](docs/assets/reverse-engineering-status.svg)
+## Online play
 
-A map of everything in the installed game, including what is packed in its two PAK archives. The large number counts the game's own functions that a tool has turned into readable code. That does not mean they are fully understood, and the output does not run as it is. Pictures, sound and text are blue because there is no code in them. The [file list](Decompiled/Nights/installed-files.tsv) names every tile.
+Choose **Online → Create Room → Open Room**, then share the link or room code. **Duel** takes two players. **Peg Party** takes three or four.
 
-### 2. How much of it is rebuilt in HTML
+- **At home**, open the launcher using the host PC’s network address before creating the room. A `localhost` link points each player back to their own device.
+- **Over the internet**, the host needs an HTTPS address that forwards WebSockets. Remote players select their own game files. See the [room setup and browser limitations](browser/README.md).
 
-![Every needed function of Peggle Nights as a tile, coloured by whether the hand-written HTML version does its job](docs/assets/html-rebuild-status.svg)
+The server can serve installed game files to devices on your local network. Use a trusted network. The project’s [testing notes](browser/README.md#what-was-checked) cover Chromium. Real phones and matches over the public internet still need testing.
 
-How much of that code the hand-written version in `engine/` does. **The large number is the share, by code size, that is fully rebuilt.** Partly rebuilt is shown beside it and never added to it. [rebuilt.tsv](Decompiled/Nights/rebuilt.tsv) has the state of every function.
+## Project origins
 
-The [status report](docs/reverse-engineering-status.md) explains the counts and limits. Neither chart says the game is 1:1.
+RePegged [started as **Open Peg**](https://github.com/billyke2000s/RePegged/commit/830b704c10d6575684119e0e0014f5d262c4b011), a project to study the Windows games and write an independent HTML and JavaScript version. The playable PegglePort build came later. Both versions live here.
 
-## Run the browser game
+| If you want to… | Start here |
+| --- | --- |
+| Play the WebAssembly version or host a room | [Browser launcher and controls](browser/README.md) |
+| See what changed from desktop PegglePort | [Browser patch](browser/source/browser.patch) and [build script](browser/source/build.sh) based on [PegglePort `c4a343f`](https://github.com/mattsumi/peggleport/commit/c4a343f88c7be7bc68dd6cc9da00571e8bcb7b5b) |
+| Explore the independent JavaScript version | [Nights engine](engine/), [Deluxe and Extreme gameplay](play.js) and [browser implementation notes](docs/browser-port.md) |
+| Look up a Windows function by address | [Pseudocode guide](Decompiled/README.md) and [source explorer](Decompiled/index.html) |
 
-The game reads local assets from your installed copies. Those assets are intentionally excluded from this repository; generate them locally with the setup script.
+**PopCap Games** created Peggle. This is an unofficial fan project, independent of PopCap and Electronic Arts. Matthew Toro (mattsumi) released PegglePort under the [MIT licence](browser/LICENSE). See the [library licences](browser/THIRD_PARTY.md) for its dependencies.
 
-Requirements: Windows, Python 3.10 or newer, and at least one of the Steam folders `Peggle Nights`, `Peggle Deluxe` and `Peggle Extreme`. Setup builds the ones it finds, so Nights alone is enough. The Nights board music also needs a full [ffmpeg](https://ffmpeg.org/) build with `libopenmpt` on your PATH; without it setup says so and the boards are silent.
+**[Team Popwork’s Thunderball](https://github.com/teampopwork/Thunderball)** is a separate decompilation of the English Steam release of Peggle Deluxe 1.01. Its address map supplied possible function names for Deluxe. The executable builds differ, so those names are clues that need checking. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Peggle Nights research
+
+The research focuses on **Nights**. Deluxe and Extreme have separate reference exports. Each chart below answers a different question about Nights. None measures overall game accuracy.
+
+### Which Windows functions have a counterpart in the playable browser game?
+
+The [function comparison](Decompiled/Nights/browser-game.tsv) names the browser code that does each job. The chart weights functions by code size and keeps partial and uncertain matches separate. Reviewers found and corrected mistakes in a spot check, so treat this as an estimate.
+
+![Peggle Nights functions matched to the PegglePort browser build](docs/assets/browser-game-status.svg)
+
+### How much of the Windows game has decompiler output?
+
+The [installed file map](Decompiled/Nights/installed-files.tsv) sizes tiles by bytes. The headline counts game functions for which Ghidra produced pseudocode. That text can contain errors in names, types and control flow. It cannot be compiled as PopCap’s original C++ project.
+
+![Installed Peggle Nights files and functions with decompiler output](docs/assets/reverse-engineering-status.svg)
+
+### How much has been rebuilt by hand in JavaScript?
+
+Each tile represents one function. The headline shows the share of the required code by size whose behaviour the JavaScript engine implements in full. Partial work counts separately. Follow the [function list](Decompiled/Nights/rebuilt.tsv) to the [implementation evidence](Decompiled/Nights/evidence.tsv), [behaviour notes](docs/nights-spec/README.md) and [status report](docs/reverse-engineering-status.md).
+
+![Functions rebuilt fully, partly or still missing in the independent Nights engine](docs/assets/html-rebuild-status.svg)
+
+## Run the independent HTML and JavaScript version
+
+For this version, use Windows, Python 3.10 or newer and at least one installed Steam edition. Run these commands from the repository root. Port 8001 keeps this launcher separate from the browser game above.
 
 ```powershell
 python -m pip install -r requirements.txt
-$env:PEGGLE_INSTALL_ROOT = 'C:\Program Files (x86)\Steam\steamapps\common'
 python setup.py
-python -m http.server 8000
+python -m http.server 8001 --bind 127.0.0.1
 ```
 
-Open [http://localhost:8000](http://localhost:8000), then choose an edition. For a non-default Steam library, set `PEGGLE_INSTALL_ROOT` to the directory containing the `Peggle ...` folders, or pass `--install-root` to `setup.py`. `--games Nights` builds one edition only.
+Open [localhost:8001](http://localhost:8001/) and choose an edition. Setup builds data for each game it finds and leaves your installation untouched. Use `python setup.py --games Nights` for Nights alone or pass `--install-root "D:\SteamLibrary\steamapps\common"` for another library. Nights board music needs [FFmpeg](https://ffmpeg.org/) with `libopenmpt` on your PATH.
 
-The generated `Deluxe/`, `Nights/`, and `Extreme/` folders stay local and are ignored by Git. Setup reads each game's `main.pak` and embedded executable; it does not modify the installed games.
+### Checks for the JavaScript version
 
-## What is in this repository
-
-- **Browser port:** a JavaScript implementation with campaign, Quick Play, challenges, local Duel, CPU opponents, profiles, replay, and edition-specific boards and powers. It is an independent implementation and remains incomplete.
-- **Native pseudocode:** Ghidra C-like exports for the embedded Windows game executables, function indexes, warning review files, and separate angr fallbacks for the two functions Ghidra did not export.
-- **Repeatable tooling:** scripts to extract game data, regenerate the analysis status report, inspect embedded executables, and browse the native pseudocode.
-
-The decompiled text is analysis output, not original C++ source. Types, names, indirect control flow, and behavior can be wrong. See [Decompiled/README.md](Decompiled/README.md) for provenance, address indexes, Ghidra projects, and known limitations.
-
-## Project map
-
-| Path | Purpose |
-| --- | --- |
-| `index.html`, `game.html`, `bootstrap.js`, `modes.js` | Launcher, page and menus for every edition |
-| `engine/` | Nights engine, written from `docs/nights-spec/` |
-| `play.js`, `motion.js`, `portals.js` | Earlier engine, still used by Deluxe and Extreme |
-| `setup.py`, `nights_data.py`, `nights_fonts.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
-| `Decompiled/Nights/game.c` | Active Peggle Nights Ghidra pseudocode export |
-| `Decompiled/Nights/functions.tsv`, `review.tsv` | Nights function inventory and Ghidra warnings |
-| `Decompiled/{Deluxe,Extreme}/` | Separate-game reference exports; excluded from active status counts |
-| `Decompiled/Nights/installed-files.tsv` | Generated relative-path inventory for the local Nights install and PAK members |
-| `Decompiled/index.html` | Searchable source explorer |
-| `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
-| `docs/nights-spec/` | Peggle Nights behaviour spec with addresses, evidence and open questions |
-| `level_format.py`, `replay_format.py`, `tools/nights/` | Strict Nights readers for levels and recorded shots, and isolated checks against the native functions |
-| `AGENTS.md` | Repository-wide instructions for coding agents |
-
-## Checks
-
-After generating local game data, the existing browser checks can be run with Node.js and Chrome:
+Use Node.js 20 or newer. The Nights rules check uses synthetic boards. The browser checks also need Chrome and the corresponding local game data.
 
 ```powershell
-npm install
-npm run nights           # Nights rules on made-up boards; needs no game data
-npm run nights-browser   # the Nights page with your own boards
-npm run verify           # this and the next three: Deluxe and Extreme
+npm ci
+npm run nights
+npm run nights-browser
+npm run verify
 npm run regression
 npm run scoring
 npm run smoke
 npm run source-viewer
 ```
 
-These exercise browser implementation paths. They do not establish parity with the Windows executables. For Nights, the ball, bricks, movers, three powers, the aim, scoring, style shots and CPU choices were compared with the native functions; the results and what was not compared are in [docs/nights-spec](docs/nights-spec/README.md). Deluxe and Extreme remain approximate throughout. See [docs/browser-port.md](docs/browser-port.md).
+These checks exercise the browser implementation. The [Nights specification](docs/nights-spec/README.md) identifies which behaviours have also been compared with the Windows game. Deluxe and Extreme remain approximate.
 
-## Project status
-
-This is an independent research and reimplementation project. Peggle and its assets are owned by their respective rights holders. This repository does not include the original game executables, PAK files, extracted artwork, music, or sound effects. You need your own installed copies to generate local game data.
+Read the [contribution guide](CONTRIBUTING.md) before submitting changes. Keep game executables, PAK archives, extracted assets and local saves out of commits.

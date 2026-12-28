@@ -52,25 +52,54 @@ RePegged [started as **Open Peg**](https://github.com/billyke2000s/RePegged/comm
 
 ## Peggle Nights research
 
-The research focuses on **Nights**. Deluxe and Extreme have separate reference exports. Each chart below answers a different question about Nights. None measures overall game accuracy.
+[Quick start](#quick-start) runs the **PegglePort** browser game. The [JavaScript rewrite](#run-the-independent-html-and-javascript-version) runs separately.
 
-### Which Windows functions have a counterpart in the playable browser game?
+| Version | What we measured |
+| --- | --- |
+| **Browser game** | **58%** of reviewed code matched to PegglePort (estimate). |
+| **JavaScript rewrite** | **26.3%** fully rebuilt and **35.1%** partly rebuilt. |
+| **Windows original** | **3,147 of 3,147** identified game functions have pseudocode. |
 
-The [function comparison](Decompiled/Nights/browser-game.tsv) names the browser code that does each job. The chart weights functions by code size and keeps partial and uncertain matches separate. Reviewers found and corrected mistakes in a spot check, so treat this as an estimate.
+The two builds count different functions and weight them by code size. Neither figure measures gameplay accuracy.
 
-![Peggle Nights functions matched to the PegglePort browser build](docs/assets/browser-game-status.svg)
+<details>
+<summary><strong>Browser game</strong> · Feature chart</summary>
 
-### How much of the Windows game has decompiler output?
+The [function comparison](Decompiled/Nights/browser-game.tsv) names the PegglePort code that does each job. It covers 1,617 functions and lists 569 common helpers separately. Reviewers corrected some matches during a spot check, so the figures are estimates.
 
-The [installed file map](Decompiled/Nights/installed-files.tsv) sizes tiles by bytes. The headline counts game functions for which Ghidra produced pseudocode. That text can contain errors in names, types and control flow. It cannot be compiled as PopCap’s original C++ project.
+**58% matched** · 22% partial · 7% uncertain · 13% missing
+
+[Open the full chart](docs/assets/browser-game-status.svg)
+
+![PegglePort matches by feature, from ball physics to the level editor](docs/assets/browser-game-status.svg)
+
+</details>
+
+<details>
+<summary><strong>JavaScript rewrite</strong> · Function map</summary>
+
+Each tile represents one Windows function needed for the rewrite. Larger tiles mean more code. A function counts as fully rebuilt only when the JavaScript version does its whole job.
+
+**26.3% fully rebuilt** · 35.1% partly rebuilt · 38.6% not rebuilt
+
+[Open the full chart](docs/assets/html-rebuild-status.svg) · [Function list](Decompiled/Nights/rebuilt.tsv) · [Implementation evidence](Decompiled/Nights/evidence.tsv) · [Behaviour notes](docs/nights-spec/README.md) · [Status report](docs/reverse-engineering-status.md)
+
+![Functions rebuilt fully, partly or still missing in the independent Nights engine](docs/assets/html-rebuild-status.svg)
+
+</details>
+
+<details>
+<summary><strong>Windows original</strong> · File map</summary>
+
+Ghidra’s pseudocode helps explain the Windows game. It can get names, types and control flow wrong, and it can’t be compiled as PopCap’s original C++ project. Generating pseudocode doesn’t rebuild a function in either browser version.
+
+The headline counts game functions. The tiles show the size of installed files in bytes, including artwork and audio.
+
+[Open the full map](docs/assets/reverse-engineering-status.svg) · [Installed files](Decompiled/Nights/installed-files.tsv) · [Pseudocode guide](Decompiled/README.md)
 
 ![Installed Peggle Nights files and functions with decompiler output](docs/assets/reverse-engineering-status.svg)
 
-### How much has been rebuilt by hand in JavaScript?
-
-Each tile represents one function. The headline shows the share of the required code by size whose behaviour the JavaScript engine implements in full. Partial work counts separately. Follow the [function list](Decompiled/Nights/rebuilt.tsv) to the [implementation evidence](Decompiled/Nights/evidence.tsv), [behaviour notes](docs/nights-spec/README.md) and [status report](docs/reverse-engineering-status.md).
-
-![Functions rebuilt fully, partly or still missing in the independent Nights engine](docs/assets/html-rebuild-status.svg)
+</details>
 
 ## Run the independent HTML and JavaScript version
 
